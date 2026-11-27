@@ -1,0 +1,42 @@
+# Render Blueprint (New -> Blueprint -> this repository). Secrets are entered in the dashboard.
+services:
+  - type: web
+    name: rajn-wealth-api
+    runtime: node
+    # Free instances sleep: use a paid instance before taking real payments (webhooks arrive late otherwise).
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run render:start
+    healthCheckPath: /api/v1/health/live
+    autoDeploy: true
+    envVars:
+      - { key: NODE_VERSION, value: 22.18.0 }
+      - { key: NODE_ENV, value: production }
+      - { key: DATABASE_URL, sync: false }
+      - { key: DATABASE_URL_UNPOOLED, sync: false }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: JWT_EXPIRES_IN, value: 7d }
+      - { key: FRONTEND_URL, sync: false }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: ADMIN_NAME, value: Admin }
+      # File storage is required: Render's disk is wiped on every deploy.
+      - { key: CLOUDINARY_CLOUD_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }
+      - { key: MAX_PDF_MB, value: '10' }
+      - { key: PAGE_RENDER_SCALE, value: '1.8' }
+      - { key: PAGE_JPEG_QUALITY, value: '82' }
+      - { key: MENTORSHIP_PRICE_USDT, sync: false }
+      - { key: MENTORSHIP_WALLET_ADDRESS, sync: false }
+      - { key: MENTORSHIP_TEST_MODE, value: 'false' }
+      - { key: TELEGRAM_URL, sync: false }
+      - { key: TELEGRAM_BOT_TOKEN, sync: false }
+      - { key: TELEGRAM_BOT_USERNAME, sync: false }
+      - { key: TELEGRAM_CHANNEL_ID, sync: false }
+      - { key: TELEGRAM_WEBHOOK_URL, sync: false }
+      - { key: TELEGRAM_WEBHOOK_SECRET, sync: false }
+      - { key: RAZORPAY_KEY_ID, sync: false }
+      - { key: RAZORPAY_KEY_SECRET, sync: false }
+      - { key: RAZORPAY_WEBHOOK_SECRET, sync: false }

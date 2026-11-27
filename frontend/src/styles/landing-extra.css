@@ -1,0 +1,18 @@
+/* Blocks the design source did not have: content that comes from the API. Same tokens, same shapes. */
+.lp .shared{margin-top:48px}
+.lp .shared>h3{margin-bottom:6px}
+.lp .shared>.fine{max-width:62ch}
+.lp .shots{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(240px,72%);gap:16px;overflow-x:auto;padding:16px 2px 10px;scroll-snap-type:x mandatory}
+.lp .shots li{scroll-snap-align:start}
+.lp .shots img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+.lp .reviews{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.lp .reviews .card{display:flex;flex-direction:column;gap:10px}
+.lp .reviews blockquote{color:var(--muted)}
+.lp .reviews .actions{margin-top:auto}
+.lp .reviews .btn{white-space:normal;text-align:center}
+.lp .plogo{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:var(--r);padding:6px}
+/* The sea text and tooltip sit outside .lp */
+.tip{position:fixed;z-index:70;pointer-events:none;background:#0b1340;color:#fff;border:1px solid #8496ff;border-radius:8px;padding:6px 10px;font-size:.84rem;line-height:1.4;max-width:240px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.lp .contact .btn:disabled{opacity:.5;cursor:not-allowed}
+.lp .contact .btn:disabled::before,.lp .contact .btn:disabled::after{display:none}

@@ -1,0 +1,59 @@
+/*
+ * Bridge between the ported feature pages and the Rajn Wealth theme.
+ * The pages use strata's token names; here they resolve to the colours in the design source.
+ * --lime keeps its old name but is now the buoy orange: "this is your action".
+ */
+:root{
+  --l:#f2f4fb; --c:#0b1340; --lime:#ff5a1f; --pl:#e6eaf7;
+  --c-80:rgba(11,19,64,.82); --c-60:#4b5474; --c-40:rgba(11,19,64,.42); --c-12:#d3d9ec; --c-08:rgba(11,19,64,.07);
+  --l-80:rgba(242,244,251,.84); --l-60:rgba(242,244,251,.68); --l-40:rgba(242,244,251,.45); --l-12:rgba(242,244,251,.14);
+  --pl-40:rgba(230,234,247,.4); --pl-20:rgba(230,234,247,.2); --pl-12:rgba(230,234,247,.12); --pl-08:rgba(230,234,247,.07);
+  --lime-20:rgba(255,90,31,.2); --lime-12:rgba(255,90,31,.12);
+  --font:var(--body); --ease:cubic-bezier(.16,1,.3,1); --g:clamp(20px,4vw,60px); --max:1200px;
+}
+
+.rd-main{--bg:var(--l);--surface:#fff;--sunk:#e6eaf7;--fg:#0b1340;--muted:#4b5474;--line:#d3d9ec;--accent:#2b41f0}
+.rd-main img,.rd-main video,.rd-main iframe{max-width:100%}
+.rd-main table{display:table}
+
+/* Buttons: the liquid button from base.css, with the ported variant names. */
+.rd-main .btn{gap:8px}
+.rd-main .btn-lime{--base:var(--buoy);--liq:#0b1340;--liq-ink:#fff;color:var(--buoy-ink);border-color:var(--buoy)}
+.rd-main .btn-dark{--base:#0b1340;--liq:#2b41f0;--liq-ink:#fff;color:#fff;border-color:#0b1340}
+.rd-main .btn-pale{--base:#e6eaf7;--liq:#2b41f0;--liq-ink:#fff;color:#0b1340;border-color:#e6eaf7}
+.rd-main .btn-xl{min-height:54px;padding:0 28px;font-size:1.02rem}
+.rd-main .btn:disabled{opacity:.55;cursor:not-allowed}
+.rd-main .btn:disabled::before,.rd-main .btn:disabled::after{display:none}
+
+/* Type */
+.label{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.label::before{content:"";width:18px;height:4px;border-radius:3px;background:var(--buoy);flex:none}
+.meta{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.h-l,.h-m{font-family:var(--display);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.02}
+.h-l{font-size:clamp(2.2rem,5vw,4rem)}
+.hl{box-shadow:inset 0 -.16em 0 var(--buoy)}
+.disclaimer{font-size:.78rem;line-height:1.6;color:var(--c-60);max-width:760px}
+.disclaimer.on-dark{color:var(--l-60)}
+
+/* Pages written for Rajn Wealth */
+.page{max-width:var(--max);margin:0 auto;display:grid;gap:24px}
+.page>header{display:grid;gap:14px;justify-items:start}
+.page-narrow{max-width:760px}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--c-12)}
+.price{font:800 clamp(2.4rem,6vw,3.6rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.price s{font-size:.45em;color:var(--c-60);margin-left:12px}
+.enroll-note{max-width:60ch}
+.enroll-note ol{padding-left:22px;margin:10px 0}
+.prose{display:grid;gap:14px;line-height:1.7}
+.prose h2{font-size:1.4rem;margin-top:14px}
+.prose ul{padding-left:22px;display:grid;gap:6px}
+.draft{border:2px dashed var(--buoy);border-radius:var(--r);padding:12px 16px;font-weight:600}
+
+/* strata's header floated over the page; this one is sticky, so the ported pages need less top space. */
+main.rd-main{padding-top:clamp(28px,5vw,52px)}
+main.rd-main .cx-status{padding-top:clamp(28px,5vw,52px)}
+main.rd-main .rd-adminbar{background:var(--pl);color:var(--c)}
+main.rd-main .rd-adminbar .rd-link{color:var(--c)}
+main.rd-main .cx-hero{padding-top:clamp(40px,6vw,80px)}
+main.rd-main:has(.rd-reader-wrap){padding-top:16px}

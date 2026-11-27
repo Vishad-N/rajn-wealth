@@ -1,0 +1,7 @@
+/* Header menu (the design source hid its links on small screens and had no replacement). */
+.nav-actions{display:flex;gap:8px;margin-left:auto}
+.menu{border-top:1px solid #d3d9ec;background:#f2f4fb;max-height:calc(100vh - 64px);overflow-y:auto}
+.menu nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px;padding:14px 0 18px}
+.menu nav a,.menu nav button{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:var(--r);background:#fff;color:#0b1340;font-weight:600;text-decoration:none;text-align:left;cursor:pointer}
+.menu nav a:hover,.menu nav button:hover{background:#e6eaf7}
+@media (max-width:600px){.hide-sm{display:none!important}}
